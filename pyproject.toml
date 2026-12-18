@@ -1,0 +1,11 @@
+[project]
+name = "embodied-brain-foundations"
+version = "0.1.0"
+description = "Self-study foundations for Embodied Brain / VLA research (M0-M8)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch>=2.5",
+    "numpy>=1.26",
+    "matplotlib>=3.9",
+    "pytest>=8.0",
+]
