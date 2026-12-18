@@ -7,9 +7,9 @@
 ## 一、当前状态
 
 * **当前模块**：`M0｜PyTorch 工程直觉、显存账本与科研纪律`
-* **当前步骤**：`Map`（尚未开始）
-* **上次停在**：仓库初始化
-* **下次 30 分钟微任务**：初始化目录与 Python 环境，启动 `M0` 的 `Map` 环节。
+* **当前步骤**：`Build / Break` 进行中（已完成 `M0` 约 50%：Task 1 `train_loop.py` 全部通过 + 3 组反向消融完成对质）
+* **上次停在**：完成仓库与 `uv` 环境搭建；从零掌握 PyTorch Tensor/Autograd/Sequential/Optimizer/梯度累积并手写通过 `train_loop.py`（8/8 tests）；跑完 `plot_breaks.py` 三组反向消融并解释了“预测 vs 实测”反差。
+* **下次 30 分钟微任务**：1 道热身复测（`nn.Linear` 维度或 3B 静态显存口算）→ 补写 1 条 `notes/failures.md` → 启动 `M0` Task 2：`vram_estimator.py`（含 `bf16`/LoRA 显存与 4090 实测）。
 
 ---
 
@@ -19,7 +19,7 @@
 
 | 模块 | 级别 | Map | Build | Break | Explain | Defend | 总状态 | 耗时记录 | 备注 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **M0** PyTorch 基建与显存账本 | A | [ ] | [ ] | [ ] | [ ] | [ ] | `TODO` | - | |
+| **M0** PyTorch 基建与显存账本 | A | [~] | [~] | [~] | [ ] | [ ] | `IN_PROGRESS` | Day 1 (~半天) | Task 1 `train_loop.py` 8/8 通过 + 3 组 Break 对质完成；待做 `vram_estimator.py`、`failures.md`、`notes.md` 与 Defend |
 | **M1** Transformer / Mask / KV Cache | A | [ ] | [ ] | [ ] | [ ] | [ ] | `TODO` | - | |
 | **M2** BC / ACT / Flow Matching | A+B | [ ] | [ ] | [ ] | [ ] | [ ] | `TODO` | - | |
 | **M3** VLM 拼接与 LoRA | A+C | [ ] | [ ] | [ ] | [ ] | [ ] | `TODO` | - | |
@@ -52,7 +52,9 @@
 
 | 发现日期 | 模块 | 暴露的薄弱点 / 误区 | 复测状态 |
 | :--- | :--- | :--- | :---: |
-| - | - | *（暂无，开始后记录）* | - |
+| 2026-12-18 | M0 | `nn.Linear(in, out)` 的 `weight`/`bias` 维度直觉（曾误把 `weight` 写反为 `(in, out)`、把 `bias` 写成 `(1, out)`，正确为 `(out, in)` 和 `(out,)`） | 待复测 |
+| 2026-12-18 | M0 | 静态显存口算漏乘总参数量（算出每参数 16B 后忘记乘以 3B） | 待复测 |
+| 2026-12-18 | M0 | Python 顶层测试代码污染全局作用域（误用全局 `module` 替代形参 `model`）及循环外累加变量未清零 | 已修正，待复测 |
 
 ---
 
